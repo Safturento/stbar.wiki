@@ -22,6 +22,9 @@ There are 3 main components to this file:
 * The module itself is a class that extends the modules.module.Module which handles most of the initialization automatically. The second parameter in Module.__init__ is the only one that should change, and it contains the name of your module.
 * The init function at the bottom is a wrapper that allows the initialization file to handle loading all of the modules. Simply return an object of your class and you're good to go.
 
+## Adding the module 
+To use your newly made module you simple add your python file to ```~/.config/stbar/modules```, and add it to one of the bars in your user config file at ```~/.config/stbar/config```. More information on the config file found (here)[]
+
 ## Adding a left-click action
 Adding a left click action is very simple, as most of the work is already done in the back end. simple add an on_click function to your class like so:
 ```python
