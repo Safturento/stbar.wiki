@@ -19,5 +19,10 @@ color: #00ADEF;
 ```
 
 ### .Xresources integration
-You can also target the Xresources color# values either as a hex value using xrdb-color# or as a, RGB triplet using rgb-xrdb-color#. For example if I wished to color the bar's background using xrdb color0 with 70% transparency and the font color to use xrdb color4 I would write
+You can also target the Xresources color# values either as a hex value using ```xrdb-color#``` or as a, RGB triplet using ```rgb-xrdb-color#```. For example if I wished to color the bar's background using xrdb color0 with 70% transparency and the font color to use xrdb color4 I would write
+```css
 #bar_right, #bar_left, #bar_center { 
+	background:rgb(rgb-xrdb-color0, 70%);
+	color:xrdb-color4;
+}
+```
