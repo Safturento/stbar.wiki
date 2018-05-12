@@ -26,3 +26,23 @@ You can also target the Xresources color# values either as a hex value using ```
 	color:xrdb-color4;
 }
 ```
+
+### useful css
+```css
+* { font: 11px envypn; }
+```
+/* debugging bar position */
+ /*
+#bar_right  { background: #f00; }
+#bar_left   { background: #0f0; }
+#bar_center { background: #00f; }
+*/
+
+
+/* individual button margins */
+/*
+#bar_right QPushButton { margin-left: 15px; }
+#bar_left QPushButton { margin-right: 15px; }
+#bar_center QPushButton { margin: 0 7px; }
+#I3 QPushButton { margin:0; }
+*/
