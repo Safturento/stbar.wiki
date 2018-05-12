@@ -18,7 +18,7 @@ color: #00ADEF;
 }
 ```
 
-### .Xresources integration
+## .Xresources integration
 You can also target the Xresources color# values either as a hex value using ```xrdb-color#``` or as a, RGB triplet using ```rgb-xrdb-color#```. For example if I wished to color the bar's background using xrdb color0 with 70% transparency and the font color to use xrdb color4 I would write
 ```css
 #bar_right, #bar_left, #bar_center { 
@@ -27,22 +27,41 @@ You can also target the Xresources color# values either as a hex value using ```
 }
 ```
 
-### useful css
+## Useful CSS
+#### Set global font
 ```css
 * { font: 11px envypn; }
 ```
-/* debugging bar position */
- /*
+
+#### Debugging bar position
+```css
 #bar_right  { background: #f00; }
 #bar_left   { background: #0f0; }
 #bar_center { background: #00f; }
-*/
+```
+#### Bar margin from edges of screen
+```css
+#bar_right, #bar_left, #bar_center { margin-top: 15px; }
+#bar_right  { margin-right: 15px; }
+#bar_left   { margin-left: 15px; }
+```
 
-
-/* individual button margins */
-/*
-#bar_right QPushButton { margin-left: 15px; }
-#bar_left QPushButton { margin-right: 15px; }
+#### Individual button margins
+```css
+#bar_right QPushButton { margin-left: 14px; }
+#bar_left QPushButton { margin-right: 14px; }
 #bar_center QPushButton { margin: 0 7px; }
 #I3 QPushButton { margin:0; }
-*/
+```
+
+#### Switching bar background for button backgrounds
+```css
+#bar_right, #bar_left, #bar_center { background: none; }
+QPushButton, QMenu::item {
+	background: rgb(rgb-xrdb-color0, 75%);
+}
+QPushButton:hover, QMenu::item:selected, QPushButton[i3visible=true] {
+	background: rgb(rgb-xrdb-color0, 80%);
+	color: xrdb-color3;
+}
+```
