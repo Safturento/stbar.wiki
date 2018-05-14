@@ -1,7 +1,7 @@
 Modules have many different components that can be implemented by adding small pieces of code. Lets look at the Lock module as an example and build upon it as we go.
 
 ```python
-from .module import Module
+from stbar.modules.module import Module
 
 DEFAULT_CONFIG = {
     'Lock': {
@@ -28,7 +28,7 @@ To use your newly made module you simple add your python file to ```~/.config/st
 ## Adding a left-click action
 Adding a left click action is very simple, as most of the work is already done in the back end. simple add an on_click function to your class like so:
 ```python
-from .module import Module
+from stbar.modules.module import Module
 
 DEFAULT_CONFIG = {
     'Lock': {
@@ -53,7 +53,7 @@ Here you can also see an example of how to access the config file. the command t
 ## Adding a right-click menu
 We can also create a right click menu and bind functions to items in the menu. To do this begin by calling ```self.init_menu()``` in the ```__init__``` function. We can then call ```self.add_menu_action(text,self.func)``` for every item we want.
 ```python
-from .module import Module
+from stbar.modules.module import Module
 from PySide2.QtWidgets import QMessageBox
 
 DEFAULT_CONFIG = {
@@ -104,7 +104,7 @@ def init(stbar, parent_bar): return Lock(stbar, parent_bar)
 If we want the content of the module to update on a given interval, we can also do that very easily. Since Module extends QThread we can have our modules all update asynchronously without stalling. Simple add a ```run()``` function to your class and implement your update code in there. Here we update the clock every second.
 
 ```python
-from .module import Module
+from stbar.modules.module import Module
 from time import strftime
 
 DEFAULT_CONFIG = {
@@ -193,7 +193,7 @@ If you wish to have a more complex update function and want to pass parameters t
 ```python 
 from PySide2.QtWidgets import QWidget, QPushButton
 from PySide2.QtCore import Signal
-from .module import Module
+from stbar.modules.module import Module
 
 
 class NewModule(Module):
